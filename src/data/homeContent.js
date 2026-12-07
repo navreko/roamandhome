@@ -1,12 +1,11 @@
 export const SITE = {
   name: 'Roam & Home Holidays',
   baseUrl: 'https://roamandhomeholidays.yourholiday.me',
-  /** Square mark — avoids the white box on the wide banner asset */
-  logoMark:
-    'https://cdn.yourholiday.me/static/dynimg/partner/36/uthumb/4256146-4256145_whatsapp-image-2026-02-18-at-122100-pm.jpg',
-  logo: 'https://cdn.yourholiday.me/static/dynimg/partner/51/300x150/4256144-4256143_whatsapp-image-2026-02-18-at-122100-pm.jpg',
-  favicon:
-    'https://cdn.yourholiday.me/static/dynimg/partner/36/uthumb/4256146-4256145_whatsapp-image-2026-02-18-at-122100-pm.jpg',
+  /** Local 300×300 asset — sharp on mobile (CDN uthumb was blurry) */
+  logoMarkLocal: '/brand-logo.jpg',
+  logoMark: '/brand-logo.jpg',
+  logo: '/brand-logo.jpg',
+  favicon: '/brand-logo.jpg',
   heroImage: 'https://cdn.yourholiday.me/static/dynimg/itinerary/79/1200x900/2197015-2197014_adobestock_312839935.jpg',
   heroTitle: 'Experience the world without leaving your comforts behind',
   heroSubtitle: 'Uncompromising adventure. Unparalleled comfort.',

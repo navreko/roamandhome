@@ -94,7 +94,7 @@ export function Footer() {
             </li>
             {footerAbout.map((item) => (
               <li key={item.href}>
-                <Link to={item.href}>{item.label}</Link>
+                <SectionNavLink to={item.href}>{item.label}</SectionNavLink>
               </li>
             ))}
             <li>

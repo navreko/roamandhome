@@ -5,6 +5,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { MobileQuoteBar } from './components/MobileQuoteBar'
 import { WhatsAppButton } from './components/WhatsAppButton'
+import { ScrollToTop } from './components/ScrollToTop'
 import { SearchProvider } from './context/SearchContext'
 
 const COOKIE_KEY = 'rhh-cookie-accepted'
@@ -45,6 +46,7 @@ export function Layout() {
 
   return (
     <SearchProvider>
+      <ScrollToTop />
       <div className="rhh-app">
         <a className="skip-link" href="#main-content">
           Skip to content

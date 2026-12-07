@@ -63,6 +63,8 @@ export function Home() {
   })
 
   useEffect(() => {
+    if (location.pathname !== '/') return undefined
+
     const sectionId =
       location.state?.scrollTo || location.hash.replace(/^#/, '')
     if (!sectionId) return undefined
@@ -77,7 +79,7 @@ export function Home() {
     }, 120)
 
     return () => window.clearTimeout(timer)
-  }, [location, navigate])
+  }, [location.pathname, location.state, location.hash, navigate])
 
   return (
     <>

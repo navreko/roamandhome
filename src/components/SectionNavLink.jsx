@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { scrollToSection } from '../utils/scrollToSection'
 
 export function SectionNavLink({
@@ -12,14 +12,27 @@ export function SectionNavLink({
   const location = useLocation()
 
   if (to) {
+    const handleRouteClick = (e) => {
+      e.preventDefault()
+      onNavigate?.()
+
+      if (location.pathname === to) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+        return
+      }
+
+      navigate(to)
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    }
+
     return (
-      <Link to={to} className={className} onClick={onNavigate}>
+      <a href={to} className={className} onClick={handleRouteClick}>
         {children}
-      </Link>
+      </a>
     )
   }
 
-  const handleClick = (e) => {
+  const handleSectionClick = (e) => {
     e.preventDefault()
     onNavigate?.()
 
@@ -32,7 +45,7 @@ export function SectionNavLink({
   }
 
   return (
-    <a href={`/#${sectionId}`} className={className} onClick={handleClick}>
+    <a href={`/#${sectionId}`} className={className} onClick={handleSectionClick}>
       {children}
     </a>
   )

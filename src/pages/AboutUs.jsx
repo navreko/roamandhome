@@ -10,7 +10,7 @@ export function AboutUs() {
   })
 
   return (
-    <section className="section static-page">
+    <section className="section static-page" id="about">
       <div className="container static-page__narrow">
         <div className="static-page__intro">
           <h2>Why Tour With Us</h2>
