@@ -1,3 +1,10 @@
+import { Link } from 'react-router-dom'
+import {
+  buildQuoteUrl,
+  guessDestinationFromPackage,
+  parseNightsFromPackage,
+} from '../utils/quote'
+
 const PLACEHOLDER =
   'https://cdn.yourholiday.me/static/dynimg/itinerary/79/1200x900/2197015-2197014_adobestock_312839935.jpg'
 
@@ -10,9 +17,16 @@ export function TravelCard({
   showNights,
   tallContent,
   featured = false,
+  showQuoteLink = true,
 }) {
   const imgSrc = image || PLACEHOLDER
   const TitleTag = showNights ? 'h4' : 'div'
+  const quoteUrl = buildQuoteUrl({
+    destination: guessDestinationFromPackage(title, nights),
+    nights: parseNightsFromPackage(nights),
+    packageName: title,
+    packagePrice: price,
+  })
 
   return (
     <article className="travel-card">
@@ -47,6 +61,11 @@ export function TravelCard({
           </div>
         </div>
       </a>
+      {showQuoteLink ? (
+        <Link to={quoteUrl} className="travel-card__quote-link">
+          Get quote for this trip
+        </Link>
+      ) : null}
     </article>
   )
 }

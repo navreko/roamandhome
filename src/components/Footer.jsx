@@ -75,10 +75,14 @@ export function Footer() {
           <h4>Experiences</h4>
           <ul className="site-footer__links">
             {footerExperiences.map((item) => (
-              <li key={item.sectionId}>
-                <SectionNavLink sectionId={item.sectionId}>
-                  {item.label}
-                </SectionNavLink>
+              <li key={item.sectionId || item.to}>
+                {item.to ? (
+                  <SectionNavLink to={item.to}>{item.label}</SectionNavLink>
+                ) : (
+                  <SectionNavLink sectionId={item.sectionId}>
+                    {item.label}
+                  </SectionNavLink>
+                )}
               </li>
             ))}
           </ul>

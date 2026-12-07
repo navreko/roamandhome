@@ -1,12 +1,24 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { DestinationSuggestInput } from '../components/DestinationSuggestInput'
+import { QuoteSteps } from '../components/QuoteSteps'
 import { SectionTitle } from '../components/SectionTitle'
 import { contactInfo } from '../data/aboutContact'
+import { allDestinationSuggestions } from '../data/destinationNames'
 import { departCities, SITE } from '../data/homeContent'
 import { usePageMeta } from '../utils/usePageMeta'
+import {
+  BUDGET_BANDS,
+  TRIP_TYPES,
+  budgetLabel,
+  clearQuoteDraft,
+  loadQuoteDraft,
+  readQuotePrefill,
+  saveQuoteDraft,
+  tripTypeLabel,
+} from '../utils/quote'
 
 const EMPTY_CITY = { city: '', nights: '3' }
-
 function buildWhatsAppMessage(form) {
   const cities = form.stops
     .filter((s) => s.city.trim())
@@ -20,21 +32,30 @@ function buildWhatsAppMessage(form) {
     `Email: ${form.email}`,
     `Phone: ${form.phone}`,
     '',
+    `Trip type: ${tripTypeLabel(form.tripType)}`,
+    form.budget ? `Budget (per person): ${budgetLabel(form.budget)}` : '',
+    '',
     'Destinations (visit order):',
     cities || '(not specified)',
     '',
     `Leaving from: ${form.leavingFrom}`,
     `Travel date: ${form.leavingOn}`,
     `Travelers: ${form.travelers}`,
+    form.children ? `Children: ${form.children}` : '',
     `Preferred star rating: ${form.starRating}`,
     `Airport transfers: ${form.transfers ? 'Yes' : 'No'}`,
     form.notes ? `\nNotes:\n${form.notes}` : '',
+    '',
+    'Sent from roamandhome website quote form',
   ]
     .filter(Boolean)
     .join('\n')
 }
 
 export function CreateQuote() {
+  const [searchParams] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
   const [stops, setStops] = useState([{ ...EMPTY_CITY }])
   const [form, setForm] = useState({
     name: '',
@@ -43,11 +64,19 @@ export function CreateQuote() {
     leavingFrom: 'Bangalore',
     leavingOn: '',
     travelers: '2',
+    children: '',
     starRating: '4',
     transfers: true,
+    tripType: 'family',
+    budget: '',
     notes: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [draftBanner, setDraftBanner] = useState(false)
+  const hydrated = useRef(false)
+  const saveTimer = useRef(null)
+
+  const prefillKey = useMemo(() => searchParams.toString(), [searchParams])
 
   usePageMeta({
     title: 'Create Your Quote - Roam & Home Holidays',
@@ -55,6 +84,49 @@ export function CreateQuote() {
       'Tell us your destinations, dates, and group size — we reply with a personalised holiday proposal.',
     path: '/package/create-custom-trip',
   })
+
+  useEffect(() => {
+    if (hydrated.current) return
+    hydrated.current = true
+
+    if (location.state?.fromPlanner) {
+      const planner = location.state
+      if (planner.stops?.length) setStops(planner.stops)
+      setForm((f) => ({
+        ...f,
+        ...(planner.tripType ? { tripType: planner.tripType } : {}),
+        ...(planner.notes ? { notes: planner.notes } : {}),
+      }))
+      navigate(
+        { pathname: location.pathname, search: location.search },
+        { replace: true, state: null },
+      )
+      return
+    }
+
+    const prefill = readQuotePrefill(searchParams)
+    if (prefill.stops) {
+      setStops(prefill.stops)
+      if (prefill.notes) {
+        setForm((f) => ({ ...f, notes: prefill.notes }))
+      }
+      return
+    }
+
+    const draft = loadQuoteDraft()
+    if (draft?.form && draft?.stops) {
+      setForm((f) => ({ ...f, ...draft.form }))
+      setStops(draft.stops)
+      setDraftBanner(true)
+    }
+  }, [
+    location.pathname,
+    location.search,
+    location.state,
+    navigate,
+    prefillKey,
+    searchParams,
+  ])
 
   useEffect(() => {
     if (!form.leavingOn) {
@@ -67,6 +139,17 @@ export function CreateQuote() {
     }
   }, [form.leavingOn])
 
+  useEffect(() => {
+    if (!hydrated.current) return undefined
+    if (saveTimer.current) window.clearTimeout(saveTimer.current)
+    saveTimer.current = window.setTimeout(() => {
+      saveQuoteDraft({ form, stops })
+    }, 400)
+    return () => {
+      if (saveTimer.current) window.clearTimeout(saveTimer.current)
+    }
+  }, [form, stops])
+
   const updateStop = (index, key, value) => {
     setStops((rows) =>
       rows.map((row, i) => (i === index ? { ...row, [key]: value } : row)),
@@ -77,6 +160,26 @@ export function CreateQuote() {
 
   const removeStop = (index) => {
     setStops((rows) => (rows.length > 1 ? rows.filter((_, i) => i !== index) : rows))
+  }
+
+  const discardDraft = () => {
+    clearQuoteDraft()
+    setDraftBanner(false)
+    setStops([{ ...EMPTY_CITY }])
+    setForm({
+      name: '',
+      email: '',
+      phone: '',
+      leavingFrom: 'Bangalore',
+      leavingOn: '',
+      travelers: '2',
+      children: '',
+      starRating: '4',
+      transfers: true,
+      tripType: 'family',
+      budget: '',
+      notes: '',
+    })
   }
 
   const handleSubmit = (e) => {
@@ -91,33 +194,58 @@ export function CreateQuote() {
       '_blank',
       'noopener,noreferrer',
     )
+    clearQuoteDraft()
+    setDraftBanner(false)
     setSubmitted(true)
   }
 
   return (
-    <section className="section static-page quote-page">
-      <div className="container quote-page__header">
-        <SectionTitle
-          title="Create Your Quote"
-          subtitle="Tell us where you want to go — we’ll reply with a personalised proposal, usually within 24 hours."
-        />
+    <section className="section static-page quote-page" id="quote">
+      <div className="container quote-page__top">
+        <div className="quote-page__header">
+          <SectionTitle
+            title="Create Your Quote"
+            subtitle="Tell us where you want to go — we’ll reply with a personalised proposal, usually within 24 hours."
+          />
+        </div>
+        <QuoteSteps />
       </div>
+
+      <div className="container quote-page__planner-link">
+        <p>
+          Want place ideas first?{' '}
+          <Link to={SITE.plannerPath}>Try the trip planner</Link> — pick Bali,
+          Dubai, and more, then send for a quote.
+        </p>
+      </div>
+
+      {draftBanner ? (
+        <div className="container">
+          <p className="quote-draft-banner" role="status">
+            Your last quote draft was restored.{' '}
+            <button type="button" className="quote-draft-banner__clear" onClick={discardDraft}>
+              Start fresh
+            </button>
+          </p>
+        </div>
+      ) : null}
+
       <form className="container quote-form" onSubmit={handleSubmit}>
         <fieldset className="quote-form__block">
           <legend>Destinations</legend>
           <p className="quote-form__hint">
-            Enter cities in the order you plan to visit them.
+            Pick from suggestions or type your cities in visit order.
           </p>
           {stops.map((stop, index) => (
             <div key={index} className="quote-form__row quote-form__city-row">
-              <div className="form-field">
+              <div className="form-field form-field--city">
                 <label htmlFor={`city-${index}`}>City {index + 1}</label>
-                <input
+                <DestinationSuggestInput
                   id={`city-${index}`}
-                  type="text"
                   placeholder="e.g. Dubai, Singapore, Bali"
                   value={stop.city}
-                  onChange={(e) => updateStop(index, 'city', e.target.value)}
+                  onChange={(next) => updateStop(index, 'city', next)}
+                  options={allDestinationSuggestions}
                   required={index === 0}
                 />
               </div>
@@ -159,6 +287,38 @@ export function CreateQuote() {
           <legend>Trip details</legend>
           <div className="quote-form__grid">
             <div className="form-field">
+              <label htmlFor="tripType">Trip type</label>
+              <select
+                id="tripType"
+                value={form.tripType}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, tripType: e.target.value }))
+                }
+              >
+                {TRIP_TYPES.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="budget">Budget (per person)</label>
+              <select
+                id="budget"
+                value={form.budget}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, budget: e.target.value }))
+                }
+              >
+                {BUDGET_BANDS.map((b) => (
+                  <option key={b.value || 'any'} value={b.value}>
+                    {b.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="form-field">
               <label htmlFor="leavingFrom">Leaving from</label>
               <select
                 id="leavingFrom"
@@ -189,7 +349,7 @@ export function CreateQuote() {
               />
             </div>
             <div className="form-field">
-              <label htmlFor="travelers">Number of travellers</label>
+              <label htmlFor="travelers">Adults</label>
               <input
                 id="travelers"
                 type="number"
@@ -199,6 +359,18 @@ export function CreateQuote() {
                 value={form.travelers}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, travelers: e.target.value }))
+                }
+              />
+            </div>
+            <div className="form-field">
+              <label htmlFor="children">Children (optional)</label>
+              <input
+                id="children"
+                type="text"
+                placeholder="e.g. 2 kids (ages 6, 9)"
+                value={form.children}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, children: e.target.value }))
                 }
               />
             </div>
@@ -237,6 +409,7 @@ export function CreateQuote() {
               <input
                 id="quoteName"
                 required
+                autoComplete="name"
                 value={form.name}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, name: e.target.value }))
@@ -249,6 +422,7 @@ export function CreateQuote() {
                 id="quoteEmail"
                 type="email"
                 required
+                autoComplete="email"
                 value={form.email}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, email: e.target.value }))
@@ -261,6 +435,7 @@ export function CreateQuote() {
                 id="quotePhone"
                 type="tel"
                 required
+                autoComplete="tel"
                 placeholder="+91 …"
                 value={form.phone}
                 onChange={(e) =>
@@ -278,7 +453,7 @@ export function CreateQuote() {
               onChange={(e) =>
                 setForm((f) => ({ ...f, notes: e.target.value }))
               }
-              placeholder="Honeymoon, kids’ ages, budget range, special requests…"
+              placeholder="Honeymoon, celebrations, flight preferences…"
             />
           </div>
         </fieldset>

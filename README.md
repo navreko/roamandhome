@@ -48,6 +48,23 @@ Edit `src/data/homeContent.js`:
 
 Package and destination cards still open product pages on **yourholiday.me** (same catalogue as the original bio link).
 
+## Trip planner (AI-style itinerary picker)
+
+Route: `/package/plan-your-trip`
+
+1. Customer enters a destination (e.g. Bali).
+2. Picks from curated places (team-maintained list in `src/data/tripPlanner.js`).
+3. Reviews shortlist → continues to quote form with notes pre-filled for WhatsApp.
+
+Supported curated destinations: Bali, Dubai, Singapore, Thailand, Maldives, Goa, Kerala, Europe — extend in `tripPlanner.js`.
+
+## Quote form enhancements
+
+- Package cards include **Get quote for this trip** (pre-fills destination from package).
+- Homepage **Popular for quotes** chips link to the quote form with a destination.
+- Quote form: destination suggestions, trip type, budget, children, draft restore in browser.
+- URL prefill: `/package/create-custom-trip?destination=Dubai&nights=5&package=…&price=…`
+
 ## Instagram review reels
 
 Homepage section **Guest reviews** (`#reviews`) embeds reels from `src/data/instagramReviews.js`:

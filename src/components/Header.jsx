@@ -8,6 +8,7 @@ import { SITE } from '../data/homeContent'
 const navLinks = [
   { label: 'Destinations', sectionId: 'destinations' },
   { label: 'Packages', sectionId: 'packages' },
+  { label: 'Plan trip', to: '/package/plan-your-trip' },
   { label: 'About Us', to: '/tours/aboutus' },
   { label: 'Contact Us', to: '/tours/contactus' },
 ]

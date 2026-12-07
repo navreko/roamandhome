@@ -12,6 +12,7 @@ export const SITE = {
   /** In-app quote form (keeps users off Instagram / external redirects) */
   quotePath: '/package/create-custom-trip',
   quoteUrl: '/package/create-custom-trip',
+  plannerPath: '/package/plan-your-trip',
   whatsappPhone: '+919187625668',
   whatsappUrl:
     'https://api.whatsapp.com/send?phone=+919187625668&text=Roam%20and%20Home%20Holidays:%20From%20your%20doorstep%20to%20the%20dream%20destination.',
@@ -537,6 +538,7 @@ export const experienceTours = [
 
 /** Footer links map to real sections on the home page */
 export const footerExperiences = [
+  { label: 'Create your quote', to: '/package/create-custom-trip' },
   { label: 'Guest reviews', sectionId: 'reviews' },
   { label: 'Top destinations', sectionId: 'destinations' },
   { label: 'Family & group packages', sectionId: 'packages' },

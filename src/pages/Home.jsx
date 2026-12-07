@@ -10,6 +10,8 @@ import { PackageGrid } from '../components/PackageGrid'
 import { DestinationGrid } from '../components/DestinationGrid'
 import { SearchSummary } from '../components/SearchSummary'
 import { GuestReviews } from '../components/GuestReviews'
+import { QuoteDestinationChips } from '../components/QuoteDestinationChips'
+import { TripPlannerPromo } from '../components/TripPlannerPromo'
 import { TrustBar } from '../components/TrustBar'
 import {
   destinations,
@@ -85,7 +87,9 @@ export function Home() {
     <>
       <Hero />
       <TrustBar />
+      <QuoteDestinationChips />
       <GuestReviews />
+      <TripPlannerPromo />
       <SearchSummary
         destinationCount={filteredDestinations.length}
         packageCount={packageCount}
