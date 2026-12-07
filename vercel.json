@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/partner/:path*",
+      "destination": "https://roamandhomeholidays.yourholiday.me/partner/:path*"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

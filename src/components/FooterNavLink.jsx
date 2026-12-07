@@ -1,0 +1,1 @@
+export { SectionNavLink as FooterNavLink } from './SectionNavLink'
