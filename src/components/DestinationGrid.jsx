@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { SectionTitle } from './SectionTitle'
 import { destinations as allDestinations } from '../data/homeContent'
+import { buildQuoteUrl } from '../utils/quote'
 
 const DEFAULT_VISIBLE = 12
 
@@ -32,22 +34,20 @@ export function DestinationGrid({
         ) : null}
         <div className="dest-grid">
           {visible.map((dest) => (
-            <a
-              key={dest.href}
-              href={dest.href}
+            <Link
+              key={dest.name}
+              to={buildQuoteUrl({ destination: dest.name, nights: 5 })}
               className="dest-card"
               style={{ backgroundImage: `url('${dest.image}')` }}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${dest.name} — view packages (opens in new tab)`}
+              aria-label={`Get a quote for ${dest.name}`}
             >
               <div className="dest-card__label">
                 <p>{dest.name}</p>
                 <span className="dest-card__hint">
-                  View packages <span aria-hidden>↗</span>
+                  Get a quote <span aria-hidden>→</span>
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
         {collapseWhenIdle && destinations.length > DEFAULT_VISIBLE && !expanded ? (

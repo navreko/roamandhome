@@ -6,17 +6,18 @@ export function InstagramReelCard({ reel }) {
   return (
     <article className="reel-card">
       <div className="reel-card__embed">
-        <span className="reel-card__embed-fade" aria-hidden />
         <blockquote
           className="instagram-media"
           data-instgrm-permalink={permalink}
           data-instgrm-version="14"
           style={{
-            background: 'transparent',
+            background: '#fff',
             border: 0,
+            borderRadius: 16,
+            boxShadow: '0 8px 28px rgba(12, 53, 88, 0.12)',
             margin: 0,
-            maxWidth: '100%',
-            minWidth: 0,
+            maxWidth: 326,
+            minWidth: 280,
             padding: 0,
             width: '100%',
           }}

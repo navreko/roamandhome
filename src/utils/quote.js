@@ -44,6 +44,29 @@ export function guessDestinationFromPackage(title, nights) {
   return part || cleaned
 }
 
+function stripHtml(html) {
+  if (!html) return ''
+  return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
+}
+
+export function buildQuoteUrlFromPackage({ title, nights, price }) {
+  return buildQuoteUrl({
+    destination: guessDestinationFromPackage(title, nights),
+    nights: parseNightsFromPackage(nights),
+    packageName: title,
+    packagePrice: price,
+  })
+}
+
+export function buildQuoteUrlFromFlightDeal(deal) {
+  return buildQuoteUrl({
+    destination: guessDestinationFromPackage(deal.nm, deal.itin),
+    nights: parseNightsFromPackage(deal.itin),
+    packageName: deal.nm,
+    packagePrice: stripHtml(deal.prcD),
+  })
+}
+
 export function buildQuoteUrl({ destination, nights, packageName, packagePrice } = {}) {
   const params = new URLSearchParams()
   if (destination) params.set('destination', destination)

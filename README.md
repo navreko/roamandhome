@@ -72,5 +72,4 @@ Homepage section **Guest reviews** (`#reviews`) embeds reels from `src/data/inst
 1. On Instagram, open each review reel → **Share** → **Copy link**.
 2. Paste into `reelUrl` in the `instagramReviewReels` array.
 3. Set `SITE.instagramUrl` in `homeContent.js` to your profile (e.g. `https://www.instagram.com/yourhandle/`).
-
 Reels use Instagram’s official `embed.js` (works for public posts).

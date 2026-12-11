@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 import { SectionTitle } from './SectionTitle'
 import { SectionNavLink } from './SectionNavLink'
 import { departCities, familyPackages, SITE } from '../data/homeContent'
+import {
+  buildQuoteUrlFromFlightDeal,
+  buildQuoteUrlFromPackage,
+} from '../utils/quote'
 
 async function fetchDeals(cityId) {
   const params = new URLSearchParams({
@@ -102,10 +106,8 @@ export function FlightDeals() {
               </div>
               <ul className="flight-deals__fallback">
                 {fallbackPackages.map((pkg) => (
-                  <li key={pkg.href}>
-                    <a href={pkg.href} target="_blank" rel="noopener noreferrer">
-                      {pkg.title}
-                    </a>
+                  <li key={pkg.title}>
+                    <Link to={buildQuoteUrlFromPackage(pkg)}>{pkg.title}</Link>
                     {pkg.price ? <span>{pkg.price}</span> : null}
                   </li>
                 ))}
@@ -125,20 +127,19 @@ export function FlightDeals() {
 function FlightDealCard({ deal }) {
   const stars = Array.from({ length: deal.rt || 0 })
   const dates = (deal.dates || []).map((d) => d.dt).join(', ')
+  const quoteUrl = buildQuoteUrlFromFlightDeal(deal)
 
   return (
     <article className="flight-deal-card">
       <figure className="flight-deal-card__img">
-        <a href={deal.url} target="_blank" rel="noopener noreferrer">
+        <Link to={quoteUrl}>
           <img src={deal.img} alt="" loading="lazy" />
-        </a>
+        </Link>
       </figure>
       <div className="flight-deal-card__body">
         <div className="flight-deal-card__label">Guaranteed Departure</div>
         <h3>
-          <a href={deal.url} target="_blank" rel="noopener noreferrer">
-            {deal.nm}
-          </a>
+          <Link to={quoteUrl}>{deal.nm}</Link>
         </h3>
         <p className="flight-deal-card__itin">{deal.itin}</p>
         <div className="flight-deal-card__stars" aria-hidden>
@@ -160,14 +161,9 @@ function FlightDealCard({ deal }) {
           dangerouslySetInnerHTML={{ __html: deal.prcD || '' }}
         />
         <div className="flight-deal-card__price-label">per person</div>
-        <a
-          href={deal.url}
-          className="fd-btn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View Details
-        </a>
+        <Link to={quoteUrl} className="fd-btn">
+          Get quote
+        </Link>
         <div className="flight-deal-card__price-label">
           Including flights &amp; all taxes
         </div>

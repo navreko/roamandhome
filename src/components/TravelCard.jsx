@@ -1,15 +1,10 @@
 import { Link } from 'react-router-dom'
-import {
-  buildQuoteUrl,
-  guessDestinationFromPackage,
-  parseNightsFromPackage,
-} from '../utils/quote'
+import { buildQuoteUrlFromPackage } from '../utils/quote'
 
 const PLACEHOLDER =
   'https://cdn.yourholiday.me/static/dynimg/itinerary/79/1200x900/2197015-2197014_adobestock_312839935.jpg'
 
 export function TravelCard({
-  href,
   image,
   title,
   nights,
@@ -17,25 +12,17 @@ export function TravelCard({
   showNights,
   tallContent,
   featured = false,
-  showQuoteLink = true,
 }) {
   const imgSrc = image || PLACEHOLDER
   const TitleTag = showNights ? 'h4' : 'div'
-  const quoteUrl = buildQuoteUrl({
-    destination: guessDestinationFromPackage(title, nights),
-    nights: parseNightsFromPackage(nights),
-    packageName: title,
-    packagePrice: price,
-  })
+  const quoteUrl = buildQuoteUrlFromPackage({ title, nights, price })
 
   return (
     <article className="travel-card">
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to={quoteUrl}
         className="travel-card__link"
-        aria-label={`${title} — view details (opens in new tab)`}
+        aria-label={`Get a quote for ${title}`}
       >
         <figure className="travel-card__img">
           <img src={imgSrc} alt={title} loading="lazy" />
@@ -60,12 +47,7 @@ export function TravelCard({
             </span>
           </div>
         </div>
-      </a>
-      {showQuoteLink ? (
-        <Link to={quoteUrl} className="travel-card__quote-link">
-          Get quote for this trip
-        </Link>
-      ) : null}
+      </Link>
     </article>
   )
 }

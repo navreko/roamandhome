@@ -26,7 +26,7 @@ export function PackageGrid({
           <div className="package-grid">
             {packages.map((pkg) => (
               <TravelCard
-                key={pkg.href}
+                key={`${pkg.title}-${pkg.price}`}
                 {...pkg}
                 featured={Boolean(pkg.featured)}
                 showNights={showNights}
