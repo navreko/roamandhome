@@ -707,7 +707,7 @@ p {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 1.5rem;
-  padding: 1.5rem 0 2rem;
+  padding: 0;
 }
 
 .site-footer__col label {

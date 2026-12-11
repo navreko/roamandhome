@@ -108,8 +108,6 @@ export function Home() {
         variant="muted"
         emptyMessage="No packages match your search. Clear the search or browse all destinations above."
       />
-      <Partners logos={partners} />
-      <FlightDeals />
       <PackageGrid
         id="experiences"
         eyebrow="Dubai & beyond"
@@ -123,6 +121,8 @@ export function Home() {
         tallContent
         emptyMessage="No experiences match your search. Try “Dubai”, “cruise”, or clear the search."
       />
+      <Partners logos={partners} />
+      <FlightDeals />
     </>
   )
 }
