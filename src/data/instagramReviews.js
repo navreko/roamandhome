@@ -13,6 +13,12 @@ export const guestReviewsSection = {
 
 export const instagramReviewReels = [
   {
+    reelUrl: 'https://www.instagram.com/reel/DgjdDbjsSyh/',
+    reviewerName: 'Happy traveller',
+    destination: 'Roam & Home Holidays',
+    quote: 'Hear what our guests say about their trip experience.',
+  },
+  {
     reelUrl: 'https://www.instagram.com/reel/DfLyi5Uv2_g/',
     reviewerName: 'Happy traveller',
     destination: 'Roam & Home Holidays',
