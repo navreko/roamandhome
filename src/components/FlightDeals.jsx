@@ -155,7 +155,7 @@ function FlightDealCard({ deal }) {
         ) : null}
       </div>
       <div className="flight-deal-card__price">
-        <div className="flight-deal-card__price-label">Starting</div>
+        <div className="flight-deal-card__price-label">Starting from</div>
         <div
           className="flight-deal-card__amount"
           dangerouslySetInnerHTML={{ __html: deal.prcD || '' }}

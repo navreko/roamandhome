@@ -32,7 +32,7 @@ export const termsOfUse = {
     {
       heading: 'Contact',
       body: [
-        'Questions about these terms: Sales.RHholidays@gmail.com or +91 91876 25668.',
+        'Questions about these terms: roamandhomeholidays@gmail.com or +91 91876 25668.',
       ],
     },
   ],
@@ -66,7 +66,7 @@ export const privacyPolicy = {
     {
       heading: 'Your choices',
       body: [
-        'You may ask us to correct or delete your data, or opt out of marketing emails, by writing to Sales.RHholidays@gmail.com.',
+        'You may ask us to correct or delete your data, or opt out of marketing emails, by writing to roamandhomeholidays@gmail.com.',
         'You can clear cookies in your browser; some site features may not work without them.',
       ],
     },

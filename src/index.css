@@ -434,6 +434,13 @@ p {
   margin-top: auto;
 }
 
+.travel-card__price-from {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-bottom: 0.15rem;
+}
+
 .travel-card__price .price {
   text-decoration: none;
   font-size: 1.05rem;

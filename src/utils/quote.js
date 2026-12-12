@@ -85,7 +85,7 @@ export function readQuotePrefill(searchParams) {
   let notes = ''
   if (packageName) {
     notes = `Interested in package: ${packageName}`
-    if (packagePrice) notes += ` (${packagePrice} per person)`
+    if (packagePrice) notes += ` (starting from ${packagePrice} per person)`
   }
   return {
     stops: destination

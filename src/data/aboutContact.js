@@ -30,7 +30,7 @@ export const contactInfo = {
     'NAGENDRA BLOCK BSK 3RD STAGE BANGALORE SOUTH BANGALORE',
     'Bangalore - 560050',
   ],
-  email: 'Sales.RHholidays@gmail.com',
+  email: 'roamandhomeholidays@gmail.com',
   phone: '+91 91876 25668',
   phoneHref: 'tel:+919187625668',
 }

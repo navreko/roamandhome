@@ -16,7 +16,7 @@ export const SITE = {
   whatsappPhone: '+919187625668',
   whatsappUrl:
     'https://api.whatsapp.com/send?phone=+919187625668&text=Roam%20and%20Home%20Holidays:%20From%20your%20doorstep%20to%20the%20dream%20destination.',
-  salesEmail: 'Sales.RHholidays@gmail.com',
+  salesEmail: 'roamandhomeholidays@gmail.com',
   instagramUrl: 'https://www.instagram.com/roamandhome_holidays/',
 };
 

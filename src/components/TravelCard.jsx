@@ -39,6 +39,7 @@ export function TravelCard({
           ) : null}
           <div className="travel-card__footer">
             <div className="travel-card__price">
+              <span className="travel-card__price-from">Starting from</span>
               {price ? <ins className="price">{price}</ins> : null}
               <ins className="per">per person</ins>
             </div>
